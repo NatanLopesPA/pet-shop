@@ -28,8 +28,6 @@ def health():
 
 @app.post("/api/shipping/quote")
 def quote_shipping(request: QuoteRequest):
-    # Faixas fictícias por prefixo de CEP; substitua por uma tabela real de regiões
-    # ou integração com transportadora antes de usar em produção.
     prefix = int(request.postal_code[:2])
     if prefix <= 29:
         region_factor, estimated_days = 1.0, 3
